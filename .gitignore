@@ -1,27 +1,83 @@
-# Environment
-.env
+# Python
+**pycache**/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual Environment
 .venv/
 venv/
+env/
+ENV/
 
-# Python cache
-__pycache__/
-*.py[cod]
+# Environment Variables
+.env
+.env.*
+!.env.example
 
-# IDE
+# IDE / Editor
 .vscode/
 .idea/
 
-# Data & generated files
-data_bandung/
-*.nc
-
-# Metadata
-_metadata/
-
-# Logs
-*.log
-logs
-
-# OS
+# OS Files
 .DS_Store
 Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python Testing / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Training Output
+catboost_info/
+
+# Models
+models/
+models_window/
+models_noise_sweep/
+models_step_noise_sweep/
+models_step_noise_experiment/
+window_search/
+
+# Log
+*log
+
+# Processed Dataset
+dataset/
+evaluation/
+
+# Downloaded NetCDF Data
+data_bandung/
+
+# Generated Metadata
+_metadata/
+
+# Forecast Results
+forecast_output/
+
+# Visualization Output
+visualizations/
+
+# Presentation Summary Report
+summary_report/
+
+# Backup snapshots (dibuat manual sebelum operasi berisiko -- lihat CLAUDE.md
+# per timestamp, bukan bagian permanen pipeline, hapus manual kalau sudah
+# tidak diperlukan)
+_backup_*/
+
+# Graphify
+graphify-out/cache/
+graphify-out/graph.html
+graphify-out/.graphify_labels.json
+graphify-out/.graphify_labels.json.sig
+graphify-out/.graphify_root
+
+# Claude
+.claude/
