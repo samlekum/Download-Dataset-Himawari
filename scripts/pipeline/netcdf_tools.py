@@ -30,7 +30,9 @@ def subset_bandung(temp_file, target_path):
 
         if subset.latitude.size > 0:
             os.makedirs(os.path.dirname(target_path), exist_ok=True)
-            subset.to_netcdf(target_path)
+            part_path = target_path + ".part"
+            subset.to_netcdf(part_path)
+            os.replace(part_path, target_path)
             logging.info(f"BERHASIL DIPROSES: {os.path.basename(target_path)}")
             say_ok(f"Data Bandung ditemukan → disimpan: {os.path.basename(target_path)}")
             gap()

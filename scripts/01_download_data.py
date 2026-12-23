@@ -170,7 +170,10 @@ def process_directory(ftp_client, remote_dir, tracker, tally, failed_files, cfg,
     # (semua filenya, belum termasuk subdirektori).
     notifier.notify_directory_done(remote_dir, dir_tally, dir_failed_files)
 
-    for subdir in subdirs:
+    for subdir in sorted(subdirs):
+        # Lewati folder bulan (YYYYMM) sebelum START_MONTH
+        if cfg.START_MONTH and len(subdir) == 6 and subdir.isdigit() and subdir < cfg.START_MONTH:
+            continue
         sub_remote = f"{remote_dir.rstrip('/')}/{subdir}"
         process_directory(ftp_client, sub_remote, tracker, tally, failed_files, cfg, notifier)
 

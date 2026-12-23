@@ -20,6 +20,9 @@ class Config:
     FTP_REMOTE_BASE = os.environ.get("FTP_REMOTE_DIR")
     FTP_TIMEOUT = 60
 
+    # Bulan paling awal yang diunduh (YYYYMM), kosong = semua
+    START_MONTH = os.environ.get("START_MONTH", "").strip()
+
     # Telegram notifikasi (opsional -- kalau kosong, notifikasi otomatis nonaktif)
     TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
     TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
@@ -40,7 +43,7 @@ class Config:
     # gampang di-glob dan digabung (lihat get_active_log_files() di
     # monitor.py).
     TEMP_FILE = os.path.join(PROJECT_ROOT, f"temp_download_{_PID}.nc")
-    FINAL_BASE_DIR = os.path.join(PROJECT_ROOT, "data_bandung")
+    FINAL_BASE_DIR = os.environ.get("FINAL_BASE_DIR") or os.path.join(PROJECT_ROOT, "data_bandung")
     METADATA_BASE_DIR = os.path.join(PROJECT_ROOT, "_metadata")
 
     LOG_DIR = os.path.join(PROJECT_ROOT, "logs")

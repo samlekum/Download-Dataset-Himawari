@@ -1,0 +1,7 @@
+python-dotenv
+xarray
+netCDF4
+numpy
+requests
+tqdm
+flask

@@ -25,7 +25,7 @@ LOG_TAIL_MAX_BYTES = 200_000  # batas baca dari akhir file, biar log gede gak be
 
 DATASET_EXT = ".nc"
 
-FILENAME_TEMPLATE = "subset_NC_H09_{date}_{time}_R21_FLDK.02801_02401.nc"
+FILENAME_TEMPLATE = "subset_NC_{sat}_{date}_{time}_R21_FLDK.02801_02401.nc"
 SLOT_INTERVAL_MINUTES = 10  # data Himawari-9 per 10 menit -> 0000, 0010, ..., 2350
 
 
@@ -236,7 +236,11 @@ def build_day_schedule(base_dir, month_key, day_key):
     date_str = f"{month_key}{day_key}"
     schedule = []
     for time_str in generate_time_slots():
-        expected_name = FILENAME_TEMPLATE.format(date=date_str, time=time_str)
+        expected_name = FILENAME_TEMPLATE.format(
+            # Himawari-9 menggantikan Himawari-8 pada 13 Des 2022 05:00 UTC
+            sat="H08" if date_str + time_str < "202212130500" else "H09",
+            date=date_str, time=time_str,
+        )
         match = existing_by_name.get(expected_name)
         schedule.append({
             "time": time_str,

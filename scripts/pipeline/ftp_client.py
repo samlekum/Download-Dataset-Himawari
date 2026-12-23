@@ -71,12 +71,10 @@ class FTPClient:
         files = []
         subdirs = []
 
-        try:
-            self._ftp.cwd(remote_dir)
-        except Exception as e:
-            say_error(f"Gagal masuk direktori {remote_dir}: {e}")
-            logging.error(f"Gagal masuk direktori {remote_dir}: {e}")
-            return files, subdirs
+        # Sambung ulang dulu; kalau tetap gagal, biarkan error muncul
+        # supaya folder tidak terlewat diam-diam.
+        self.ensure_connected()
+        self._ftp.cwd(remote_dir)
 
         # --- Preferred path: MLSD ---
         try:
@@ -97,7 +95,7 @@ class FTPClient:
         # --- Fallback: NLST + trial cwd ---
         try:
             items = self._ftp.nlst()
-        except Exception as e:
+        except ftplib.error_perm as e:
             say_error(f"Gagal list direktori {remote_dir}: {e}")
             logging.error(f"Gagal list direktori {remote_dir}: {e}")
             return files, subdirs
@@ -142,6 +140,8 @@ class FTPClient:
         progress_bar.close()
 
         total_downloaded = downloaded["n"]
+        if total_size and total_downloaded != total_size:
+            raise IOError(f"Download tidak lengkap: {total_downloaded}/{total_size} byte")
         if total_size:
             percent = (total_downloaded / total_size) * 100
             say_ok(
